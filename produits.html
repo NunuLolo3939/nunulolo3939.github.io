@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nos biscuits & coffrets — Delipack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announcement">🍪 La collection complète Delipack — 9 créations gourmandes du Jura</div>
+<header class="header">
+  <a class="logo" href="index.html">
+    <span class="logo-icon">✳</span>
+    <span>DELIPACK<small>BISCUITERIE DU JURA</small></span>
+  </a>
+  <button class="menu-toggle" aria-label="Ouvrir le menu">☰</button>
+  <nav class="nav">
+      <a href="index.html">Accueil</a>
+      <a class="active" href="produits.html">Nos biscuits</a>
+      <a href="histoire.html">La biscuiterie</a>
+      <a href="fabrication.html">Fabrication</a>
+      <a href="jura.html">Notre Jura</a>
+      <a href="contact.html">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button class="cart-open" aria-label="Ouvrir le panier">Panier <span class="cart-count">0</span></button>
+  </div>
+</header>
+<main>
+  <section class="page-hero">
+    <span class="eyebrow">LE COMPTOIR DES GOURMANDS</span>
+    <h1>À chacun son<br><em>petit préféré.</em></h1>
+    <p>Sablés pur beurre, pépites de chocolat intense, miel des sapins ou coffrets à partager : cliquez sur « Détails » pour consulter les ingrédients et valeurs nutritionnelles.</p>
+    <div class="crumb">ACCUEIL <span>/</span> NOS BISCUITS</div>
+  </section>
+
+  <section class="section">
+    <div class="catalog-tools">
+      <div class="filters">
+        <button class="filter active" data-filter="all">Tout voir (9)</button>
+        <button class="filter" data-filter="classique">Classiques</button>
+        <button class="filter" data-filter="chocolat">Chocolat</button>
+        <button class="filter" data-filter="douceur">Douceurs & Terroir</button>
+        <button class="filter" data-filter="coffret">Coffrets & Formats Pro</button>
+      </div>
+      <div class="catalog-right">
+        <input id="product-search" type="search" placeholder="Rechercher (miel, cacao, noisette…)">
+        <select id="product-sort" aria-label="Trier les produits">
+          <option value="default">Tri : Par défaut</option>
+          <option value="price-asc">Prix : Croissant</option>
+          <option value="price-desc">Prix : Décroissant</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid catalog-grid">
+      <article class="product-card" data-category="classique" data-price="3.20" data-name="petit jura sablé classique beurre">
+        <div class="product-photo image-placeholder">
+          <span class="product-badge">Best-seller</span>
+          <span>🍪</span>
+          <small>images/petit-jura.jpg</small>
+        </div>
+        <div class="product-info">
+          <span class="tag">LE CLASSIQUE</span>
+          <h3>Le Petit Jura</h3>
+          <div class="product-meta"><span>180g · 12 sachets</span><span>Pur beurre</span></div>
+          <p>Un sablé doré et délicatement croustillant, idéal avec un café.</p>
+          <div class="product-actions">
+            <div class="price-block"><b>3,20 €</b><small>17,78 € / kg</small></div>
+            <div class="card-btns">
+              <button class="btn-detail" data-id="petit-jura">Détails</button>
+              <button class="add-to-cart" data-id="petit-jura">Ajouter +</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="chocolat" data-price="3.80" data-name="choco mont chocolat pepites">
+        <div class="product-photo image-placeholder">
+          <span class="product-badge gold">Coup de cœur</span>
+          <span>🍫</span>
+          <small>images/choco-mont.jpg</small>
+        </div>
+        <div class="product-info">
+          <span class="tag">LE GOURMAND</span>
+          <h3>Le Choco-Mont</h3>
+          <div class="product-meta"><span>200g · 10 sachets</span><span>Chocolat 70%</span></div>
+          <p>Un biscuit croquant avec une touche généreuse de chocolat noir.</p>
+          <div class="product-actions">
+            <div class="price-block"><b>3,80 €</b><small>19,00 € / kg</small></div>
+            <div class="card-btns">
+              <button class="btn-detail" data-id="choco-mont">Détails</button>
+              <button class="add-to-cart" data-id="choco-mont">Ajouter +</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="douceur" data-price="3.50" data-name="miel des sapins miel foret">
+        <div class="product-photo image-placeholder">
+          <span class="product-badge">Spécialité 39</span>
+          <span>🍯</span>
+          <small>images/miel-sapins.jpg</small>
+        </div>
+        <div class="product-info">
+          <span class="tag">LA DOUCEUR</span>
+          <h3>Le Miel des Sapins</h3>
+          <div class="product-meta"><span>175g · 10 sachets</span><span>Miel du Jura</span></div>
+          <p>Une recette douce et boisée, inspirée des senteurs de nos forêts.</p>
+          <div class="product-actions">
+            <div class="price-block"><b>3,50 €</b><small>20,00 € / kg</small></div>
+            <div class="card-btns">
+              <button class="btn-detail" data-id="miel-sapins">Détails</button>
+              <button class="add-to-cart" data-id="miel-sapins">Ajouter +</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="classique" data-price="2.90" data-name="petits croquants croquant amande">
+        <div class="product-photo image-placeholder">
+          <span class="product-badge">Format Famille</span>
+          <span>🥨</span>
+          <small>images/croquants.jpg</small>
+        </div>
+        <div class="product-info">
+          <span class="tag">À PARTAGER</span>
+          <h3>Les P'tits Croquants</h3>
+          <div class="product-meta"><span>220g · Sachet vrac</span><span>Éclats d'amandes</span></div>
+          <p>De petites bouchées croustillantes pour les grandes pauses.</p>
+          <div class="product-actions">
+            <div class="price-block"><b>2,90 €</b><small>13,18 € / kg</small></div>
+            <div class="card-btns">
+              <button class="btn-detail" data-id="croquants">Détails</button>
+              <button class="add-to-cart" data-id="croquants">Ajouter +</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="chocolat" data-price="3.90" data-name="éclats cacao cacao feves sel">
+        <div class="product-photo image-placeholder">
+          <span class="product-badge">Nouveau</span>
+          <span>🍪</span>
+          <small>images/eclats-cacao.jpg</small>
+        </div>
+        <div class="product-info">
+          <span class="tag">INTENSE</span>
+          <h3>Les Éclats Cacao</h3>
+          <div class="product-meta"><span>190g · 10 sachets</span><span>Grué & Sel Salins</span></div>
+          <p>Pour ceux qui pensent que le chocolat n'est jamais de trop.</p>
+          <div class="product-actions">
+            <div class="price-block"><b>3,90 €</b><small>20,53 € / kg</small></div>
+            <div class="card-btns">
+              <button class="btn-detail" data-id="eclats-cacao">Détails</button>
+              <button class="add-to-cart" data-id="eclats-cacao">Ajouter +</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="douceur" data-price="3.40" data-name="sablés comtois vanille bourbon">
+        <div class="product-photo image-placeholder">
+          <span>🌼</span>
+          <small>images/sables-comtois.jpg</small>
+        </div>
+        <div class="product-info">
+          <span class="tag">LA TRADITION</span>
+          <h3>Les Sablés Comtois</h3>
+          <div class="product-meta"><span>180g · 12 sachets</span><span>Vanille Bourbon</span></div>
+          <p>Une douceur toute simple, parfaite pour accompagner le thé.</p>
+          <div class="product-actions">
+            <div class="price-block"><b>3,40 €</b><small>18,89 € / kg</small></div>
+            <div class="card-btns">
+              <button class="btn-detail" data-id="sables-comtois">Détails</button>
+              <button class="add-to-cart" data-id="sables-comtois">Ajouter +</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="douceur" data-price="4.10" data-name="noisettes de la loue noisette">
+        <div class="product-photo image-placeholder">
+          <span class="product-badge">Édition Automne</span>
+          <span>🌰</span>
+          <small>images/noisettes-loue.jpg</small>
+        </div>
+        <div class="product-info">
+          <span class="tag">CROQUANT</span>
+          <h3>Les Noisettes de la Loue</h3>
+          <div class="product-meta"><span>185g · 10 sachets</span><span>Noisettes grillées</span></div>
+          <p>Sablés rustiques aux éclats de noisettes lentement torréfiées.</p>
+          <div class="product-actions">
+            <div class="price-block"><b>4,10 €</b><small>22,16 € / kg</small></div>
+            <div class="card-btns">
+              <button class="btn-detail" data-id="noisettes-loue">Détails</button>
+              <button class="add-to-cart" data-id="noisettes-loue">Ajouter +</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="coffret" data-price="14.90" data-name="coffret decouverte du jura cadeau assortiment">
+        <div class="product-photo image-placeholder">
+          <span class="product-badge gold">Idée Cadeau</span>
+          <span>🎁</span>
+          <small>images/coffret-jura.jpg</small>
+        </div>
+        <div class="product-info">
+          <span class="tag">COFFRET CADEAU</span>
+          <h3>Le Coffret Découverte du Jura</h3>
+          <div class="product-meta"><span>650g · 4 boîtes</span><span>Écrin illustré</span></div>
+          <p>L'assortiment complet de nos 4 recettes emblématiques à offrir.</p>
+          <div class="product-actions">
+            <div class="price-block"><b>14,90 €</b><small>22,92 € / kg</small></div>
+            <div class="card-btns">
+              <button class="btn-detail" data-id="coffret-decouverte">Détails</button>
+              <button class="add-to-cart" data-id="coffret-decouverte">Ajouter +</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="coffret" data-price="18.50" data-name="boite pause cafe pro 40 sachets bureau">
+        <div class="product-photo image-placeholder">
+          <span class="product-badge">Bureau & Café</span>
+          <span>☕</span>
+          <small>images/coffret-pro.jpg</small>
+        </div>
+        <div class="product-info">
+          <span class="tag">FORMAT PARTAGE</span>
+          <h3>La Boîte Pause-Café (40 sachets)</h3>
+          <div class="product-meta"><span>800g · 40 sachets</span><span>Distributeur</span></div>
+          <p>Distributeur pratique de 40 sachets fraîcheur pour vos pauses café.</p>
+          <div class="product-actions">
+            <div class="price-block"><b>18,50 €</b><small>0,46 € / sachet</small></div>
+            <div class="card-btns">
+              <button class="btn-detail" data-id="coffret-entreprise">Détails</button>
+              <button class="add-to-cart" data-id="coffret-entreprise">Ajouter +</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="no-results" hidden>Aucun biscuit ne correspond à ta recherche. Essaie un autre mot-clé ! 🍪</p>
+  </section>
+
+  <section id="allergenes" class="section">
+    <span class="eyebrow">TRANSPARENCE & QUALITÉ</span>
+    <h2>Tableau récapitulatif des allergènes</h2>
+    <p style="font-size:13px;color:var(--muted);max-width:650px;">Tous nos biscuits sont fabriqués dans notre atelier de Dole (39). Voici le guide complet pour déguster en toute sérénité.</p>
+    <div class="allergen-table-wrap">
+      <table class="allergen-table">
+        <thead>
+          <tr>
+            <th>Recette</th>
+            <th>Gluten (Blé)</th>
+            <th>Lait (Beurre)</th>
+            <th>Œufs</th>
+            <th>Fruits à coque</th>
+            <th>Soja</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Le Petit Jura</strong></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-trace">Traces</span></td><td><span class="badge-no">Non</span></td></tr>
+          <tr><td><strong>Le Choco-Mont</strong></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-trace">Traces</span></td><td><span class="badge-yes">Oui</span></td></tr>
+          <tr><td><strong>Le Miel des Sapins</strong></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-no">Non</span></td><td><span class="badge-no">Non</span></td></tr>
+          <tr><td><strong>Les P'tits Croquants</strong></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Amandes</span></td><td><span class="badge-no">Non</span></td></tr>
+          <tr><td><strong>Les Éclats Cacao</strong></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-trace">Traces</span></td><td><span class="badge-no">Non</span></td></tr>
+          <tr><td><strong>Les Sablés Comtois</strong></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-no">Non</span></td><td><span class="badge-no">Non</span></td></tr>
+          <tr><td><strong>Les Noisettes de la Loue</strong></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Oui</span></td><td><span class="badge-yes">Noisettes</span></td><td><span class="badge-no">Non</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="disclaimer">Catalogue, poids et tarifs créés pour le site de démonstration Delipack.</p>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <a class="logo footer-logo" href="index.html">
+        <span class="logo-icon">✳</span>
+        <span>DELIPACK<small>BISCUITERIE DU JURA</small></span>
+      </a>
+      <p>Des biscuits artisanaux imaginés à Dole, entre savoir-faire franc-comtois, recettes généreuses et emballages soignés.</p>
+      <p>📍 210 avenue de Verdun, 39100 Dole</p>
+    </div>
+    <div class="footer-col">
+      <h4>La maison</h4>
+      <ul>
+        <li><a href="produits.html">Tous nos biscuits</a></li>
+        <li><a href="histoire.html">Notre histoire & équipe</a></li>
+        <li><a href="fabrication.html">Atelier & emballages</a></li>
+        <li><a href="jura.html">Le Jura en héritage</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Infos pratiques</h4>
+      <ul>
+        <li><a href="contact.html">Nous contacter</a></li>
+        <li><a href="contact.html#faq">Questions fréquentes (FAQ)</a></li>
+        <li><a href="produits.html#allergenes">Tableau des allergènes</a></li>
+        <li><a href="paiement.html">Commander en ligne</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Boutique d'atelier</h4>
+      <p>Ouverte du lundi au vendredi :<br><strong>9h00 – 12h30 / 14h00 – 18h00</strong></p>
+      <p>Samedi matin : <strong>9h30 – 12h30</strong></p>
+      <p>☎️ 03 84 00 00 00</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Delipack · Biscuiterie du Jura (Site de démonstration)</span>
+    <span>Fabriqué avec passion à Dole (39) · Paiement sécurisé SSL</span>
+  </div>
+</footer>
+
+<div class="cart-backdrop"></div>
+<aside class="cart-panel" aria-label="Panier">
+  <div class="cart-head">
+    <h2>Ton panier</h2>
+    <button class="cart-close" aria-label="Fermer">×</button>
+  </div>
+  <div class="shipping-bar-wrap">
+    <div class="shipping-text">Livraison offerte dès <strong>25,00 €</strong> d'achats !</div>
+    <div class="shipping-progress"><div class="shipping-progress-fill"></div></div>
+  </div>
+  <div class="cart-items"></div>
+  <div class="cart-summary-lines">
+    <div class="cart-summary-line"><span>Sous-total</span><span class="cart-subtotal">0,00 €</span></div>
+    <div class="cart-summary-line"><span>Livraison Colissimo</span><span class="cart-shipping">—</span></div>
+    <div class="cart-total"><span>Total TTC</span><b>0,00 €</b></div>
+  </div>
+  <button type="button" class="button checkout-btn">Passer au paiement →</button>
+  <small class="cart-note">Livraison offerte dès 25 € · Expédition sous 48h depuis Dole.</small>
+</aside>
+
+<div id="product-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button type="button" class="modal-close" aria-label="Fermer">×</button>
+    <div class="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

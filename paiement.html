@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paiement sécurisé — Delipack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announcement">🔒 Commande sécurisée · Expédition directe depuis notre biscuiterie de Dole (39)</div>
+<header class="header">
+  <a class="logo" href="index.html">
+    <span class="logo-icon">✳</span>
+    <span>DELIPACK<small>BISCUITERIE DU JURA</small></span>
+  </a>
+  <button class="menu-toggle" aria-label="Ouvrir le menu">☰</button>
+  <nav class="nav">
+      <a href="index.html">Accueil</a>
+      <a href="produits.html">Nos biscuits</a>
+      <a href="histoire.html">La biscuiterie</a>
+      <a href="fabrication.html">Fabrication</a>
+      <a href="jura.html">Notre Jura</a>
+      <a href="contact.html">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button class="cart-open" aria-label="Ouvrir le panier">Panier <span class="cart-count">0</span></button>
+  </div>
+</header>
+
+<div class="checkout-steps">
+  <span class="done">✓ 1. Panier gourmand</span>
+  <span>→</span>
+  <span class="active">2. Livraison & Paiement</span>
+  <span>→</span>
+  <span>3. Confirmation</span>
+</div>
+
+<main>
+  <div class="checkout-grid">
+    <div>
+      <form id="checkout-form">
+        <div class="checkout-card">
+          <h2><span class="step-badge">1</span> Coordonnées & Adresse de livraison</h2>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="chk-firstname">Prénom *</label>
+              <input id="chk-firstname" type="text" required placeholder="Camille" value="Camille">
+            </div>
+            <div class="field-group">
+              <label for="chk-lastname">Nom *</label>
+              <input id="chk-lastname" type="text" required placeholder="Laurent" value="Laurent">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="chk-email">E-mail de suivi *</label>
+              <input id="chk-email" type="email" required placeholder="camille@exemple.fr" value="camille.laurent@exemple.fr">
+            </div>
+            <div class="field-group">
+              <label for="chk-phone">Téléphone (pour le livreur) *</label>
+              <input id="chk-phone" type="tel" required placeholder="06 12 34 56 78" value="06 42 18 39 00">
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="chk-address">Adresse postale *</label>
+            <input id="chk-address" type="text" required placeholder="14 rue des Tanneurs" value="14 rue des Tanneurs">
+          </div>
+          <div class="form-row-3">
+            <div class="field-group">
+              <label for="chk-zip">Code postal *</label>
+              <input id="chk-zip" type="text" required placeholder="39100" value="39100">
+            </div>
+            <div class="field-group">
+              <label for="chk-city">Ville *</label>
+              <input id="chk-city" type="text" required placeholder="Dole" value="Dole">
+            </div>
+            <div class="field-group">
+              <label for="chk-country">Pays</label>
+              <select id="chk-country">
+                <option value="FR">France métropolitaine</option>
+                <option value="CH">Suisse</option>
+                <option value="BE">Belgique</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-card">
+          <h2><span class="step-badge">2</span> Mode de livraison</h2>
+          <div class="shipping-options">
+            <label class="shipping-option selected">
+              <div class="shipping-option-left">
+                <input type="radio" name="shipping-mode" value="colissimo" checked>
+                <div>
+                  <strong>📦 Colissimo Domicile (48h)</strong>
+                  <div class="small-note">Livré chez vous sous 2 jours ouvrés (offert dès 25 €)</div>
+                </div>
+              </div>
+              <b id="ship-price-standard">4,90 €</b>
+            </label>
+
+            <label class="shipping-option">
+              <div class="shipping-option-left">
+                <input type="radio" name="shipping-mode" value="express">
+                <div>
+                  <strong>⚡ Chronopost Express (24h avant 13h)</strong>
+                  <div class="small-note">Idéal pour une envie urgente de biscuits</div>
+                </div>
+              </div>
+              <b>8,90 €</b>
+            </label>
+
+            <label class="shipping-option">
+              <div class="shipping-option-left">
+                <input type="radio" name="shipping-mode" value="pickup">
+                <div>
+                  <strong>🏡 Retrait à la biscuiterie de Dole</strong>
+                  <div class="small-note">210 avenue de Verdun, 39100 Dole · Prêt en 2h</div>
+                </div>
+              </div>
+              <b style="color:var(--green);">Gratuit</b>
+            </label>
+          </div>
+        </div>
+
+        <div class="checkout-card">
+          <h2><span class="step-badge">3</span> Moyen de paiement sécurisé</h2>
+          <div class="payment-tabs">
+            <button type="button" class="payment-tab active" data-pay="card">💳 Carte Bancaire</button>
+            <button type="button" class="payment-tab" data-pay="apple"> Apple Pay / Google Pay</button>
+            <button type="button" class="payment-tab" data-pay="paypal">🅿️ PayPal</button>
+          </div>
+
+          <div id="pay-panel-card">
+            <div class="card-visual">
+              <div class="card-visual-top">
+                <span>DELIPACK PAY · 3D SECURE</span>
+                <span>VISA / MASTERCARD</span>
+              </div>
+              <div class="card-chip"></div>
+              <div class="card-visual-number" id="preview-card-num">4970 •••• •••• 4289</div>
+              <div class="card-visual-bottom">
+                <span id="preview-card-name">CAMILLE LAURENT</span>
+                <span id="preview-card-exp">EXP 09/28</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="card-holder">Titulaire de la carte *</label>
+              <input id="card-holder" type="text" required value="Camille Laurent" placeholder="Nom tel qu'indiqué sur la carte">
+            </div>
+            <div class="field-group">
+              <label for="card-number">Numéro de carte *</label>
+              <input id="card-number" type="text" maxlength="19" required value="4970 1234 5678 4289" placeholder="0000 0000 0000 0000">
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="card-exp">Date d'expiration *</label>
+                <input id="card-exp" type="text" maxlength="5" required value="09/28" placeholder="MM/AA">
+              </div>
+              <div class="field-group">
+                <label for="card-cvc">Cryptogramme (CVC) *</label>
+                <input id="card-cvc" type="text" maxlength="4" required value="842" placeholder="123">
+              </div>
+            </div>
+          </div>
+
+          <div id="pay-panel-alt" hidden style="background:var(--cream);padding:20px;border-radius:6px;text-align:center;margin-bottom:16px;">
+            <p style="margin:0;font-size:13px;">Vous serez redirigé vers l'interface sécurisée externe pour authentifier votre paiement.</p>
+          </div>
+
+          <label style="display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--muted);margin:14px 0 20px;cursor:pointer;">
+            <input type="checkbox" required checked style="margin-top:3px;">
+            <span>J'accepte les Conditions Générales de Vente de la biscuiterie Delipack et je confirme l'exactitude de mon adresse de livraison.</span>
+          </label>
+
+          <button type="submit" class="button" style="width:100%;padding:16px;font-size:14px;">
+            🔒 Confirmer et payer <span id="pay-btn-total">0,00 €</span>
+          </button>
+          <div class="secure-badges">
+            <span>🛡️ Chiffrement TLS 1.3</span>
+            <span>✓ Authentification 3D-Secure</span>
+            <span>🇫🇷 Banque Populaire Bourgogne Franche-Comté</span>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <aside class="order-summary-sticky">
+      <div class="checkout-card">
+        <h2>Récapitulatif</h2>
+        <div id="checkout-items-list"></div>
+
+        <div class="promo-row">
+          <input id="promo-input" type="text" placeholder="Code promo (ex: JURA10)">
+          <button type="button" id="apply-promo" class="button button-outline" style="padding:10px 14px;">Appliquer</button>
+        </div>
+        <small id="promo-feedback" class="small-note" style="display:block;margin-bottom:12px;"></small>
+
+        <div class="cart-summary-lines">
+          <div class="cart-summary-line"><span>Sous-total articles</span><span id="chk-subtotal">0,00 €</span></div>
+          <div class="cart-summary-line" id="chk-discount-row" hidden style="color:var(--green);font-weight:700;">
+            <span>Remise code promo (-10%)</span><span id="chk-discount">-0,00 €</span>
+          </div>
+          <div class="cart-summary-line"><span>Frais de livraison</span><span id="chk-shipping">4,90 €</span></div>
+          <div class="cart-summary-line"><span>Dont TVA (5,5% produits alim.)</span><span id="chk-vat">0,00 €</span></div>
+          <div class="cart-total"><span>Total à régler</span><b id="chk-total">0,00 €</b></div>
+        </div>
+
+        <div style="background:#edf0e6;padding:12px;border-radius:6px;margin-top:14px;font-size:11.5px;color:var(--green-dark);">
+          🌿 <strong>Engagement fraîcheur :</strong> Vos biscuits sont emballés le jour même de l'expédition dans notre atelier de Dole.
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div id="payment-overlay" class="payment-overlay" role="dialog" aria-modal="true">
+  <div class="payment-dialog" id="payment-dialog-content"></div>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <a class="logo footer-logo" href="index.html">
+        <span class="logo-icon">✳</span>
+        <span>DELIPACK<small>BISCUITERIE DU JURA</small></span>
+      </a>
+      <p>Des biscuits artisanaux imaginés à Dole, entre savoir-faire franc-comtois, recettes généreuses et emballages soignés.</p>
+      <p>📍 210 avenue de Verdun, 39100 Dole</p>
+    </div>
+    <div class="footer-col">
+      <h4>La maison</h4>
+      <ul>
+        <li><a href="produits.html">Tous nos biscuits</a></li>
+        <li><a href="histoire.html">Notre histoire & équipe</a></li>
+        <li><a href="fabrication.html">Atelier & emballages</a></li>
+        <li><a href="jura.html">Le Jura en héritage</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Infos pratiques</h4>
+      <ul>
+        <li><a href="contact.html">Nous contacter</a></li>
+        <li><a href="contact.html#faq">Questions fréquentes (FAQ)</a></li>
+        <li><a href="produits.html#allergenes">Tableau des allergènes</a></li>
+        <li><a href="paiement.html">Commander en ligne</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Boutique d'atelier</h4>
+      <p>Ouverte du lundi au vendredi :<br><strong>9h00 – 12h30 / 14h00 – 18h00</strong></p>
+      <p>Samedi matin : <strong>9h30 – 12h30</strong></p>
+      <p>☎️ 03 84 00 00 00</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Delipack · Biscuiterie du Jura (Site de démonstration)</span>
+    <span>Fabriqué avec passion à Dole (39) · Paiement sécurisé SSL</span>
+  </div>
+</footer>
+
+<div class="cart-backdrop"></div>
+<aside class="cart-panel" aria-label="Panier">
+  <div class="cart-head">
+    <h2>Ton panier</h2>
+    <button class="cart-close" aria-label="Fermer">×</button>
+  </div>
+  <div class="shipping-bar-wrap">
+    <div class="shipping-text">Livraison offerte dès <strong>25,00 €</strong> d'achats !</div>
+    <div class="shipping-progress"><div class="shipping-progress-fill"></div></div>
+  </div>
+  <div class="cart-items"></div>
+  <div class="cart-summary-lines">
+    <div class="cart-summary-line"><span>Sous-total</span><span class="cart-subtotal">0,00 €</span></div>
+    <div class="cart-summary-line"><span>Livraison Colissimo</span><span class="cart-shipping">—</span></div>
+    <div class="cart-total"><span>Total TTC</span><b>0,00 €</b></div>
+  </div>
+  <button type="button" class="button checkout-btn">Passer au paiement →</button>
+  <small class="cart-note">Livraison offerte dès 25 € · Expédition sous 48h depuis Dole.</small>
+</aside>
+
+<div id="product-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button type="button" class="modal-close" aria-label="Fermer">×</button>
+    <div class="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" role="status"></div>
+<script src="script.js"></script>
+
+<script>
+let promoApplied = false;
+let selectedShipping = "colissimo";
+
+if (Object.keys(cart).length === 0) {
+  cart = { "petit-jura": 2, "choco-mont": 1, "miel-sapins": 1 };
+  saveCart();
+}
+
+function computeCheckoutTotals() {
+  const subtotal = getCartSubtotal();
+  const discount = promoApplied ? subtotal * 0.10 : 0;
+  const afterDiscount = subtotal - discount;
+
+  let shipping = 0;
+  const stdLabel = document.getElementById("ship-price-standard");
+  if (afterDiscount >= FREE_SHIPPING_THRESHOLD) {
+    if (stdLabel) stdLabel.innerHTML = '<span style="color:var(--green);">Gratuit</span>';
+  } else {
+    if (stdLabel) stdLabel.textContent = money(SHIPPING_COST);
+  }
+
+  if (selectedShipping === "colissimo") {
+    shipping = afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
+  } else if (selectedShipping === "express") {
+    shipping = 8.90;
+  } else {
+    shipping = 0;
+  }
+
+  const total = afterDiscount + shipping;
+  const vat = total - (total / 1.055);
+  return { subtotal, discount, shipping, total, vat };
+}
+
+function renderCheckoutSummary() {
+  const container = document.getElementById("checkout-items-list");
+  if (!container) return;
+  container.innerHTML = "";
+
+  Object.entries(cart).forEach(([id, qty]) => {
+    const p = PRODUCTS[id];
+    if (!p) return;
+    const div = document.createElement("div");
+    div.className = "summary-item";
+    div.innerHTML = `
+      <div>
+        <strong>${p.emoji} ${p.name}</strong>
+        <div class="small-note">Quantité : ${qty} × ${money(p.price)}</div>
+      </div>
+      <b>${money(p.price * qty)}</b>
+    `;
+    container.appendChild(div);
+  });
+
+  const { subtotal, discount, shipping, total, vat } = computeCheckoutTotals();
+  document.getElementById("chk-subtotal").textContent = money(subtotal);
+  const discRow = document.getElementById("chk-discount-row");
+  if (promoApplied) {
+    discRow.hidden = false;
+    document.getElementById("chk-discount").textContent = "-" + money(discount);
+  } else {
+    discRow.hidden = true;
+  }
+  document.getElementById("chk-shipping").textContent = shipping === 0 ? "Offerte" : money(shipping);
+  document.getElementById("chk-vat").textContent = money(vat);
+  document.getElementById("chk-total").textContent = money(total);
+  document.getElementById("pay-btn-total").textContent = money(total);
+}
+
+document.querySelectorAll('input[name="shipping-mode"]').forEach(radio => {
+  radio.addEventListener("change", e => {
+    selectedShipping = e.target.value;
+    document.querySelectorAll(".shipping-option").forEach(opt => opt.classList.remove("selected"));
+    e.target.closest(".shipping-option").classList.add("selected");
+    renderCheckoutSummary();
+  });
+});
+
+document.querySelectorAll(".payment-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".payment-tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    const isCard = tab.dataset.pay === "card";
+    document.getElementById("pay-panel-card").hidden = !isCard;
+    document.getElementById("pay-panel-alt").hidden = isCard;
+  });
+});
+
+document.getElementById("card-holder")?.addEventListener("input", e => {
+  document.getElementById("preview-card-name").textContent = (e.target.value || "TITULAIRE").toUpperCase();
+});
+document.getElementById("card-number")?.addEventListener("input", e => {
+  let v = e.target.value.replace(/\D/g, "").substring(0, 16);
+  e.target.value = v.replace(/(.{4})/g, "$1 ").trim();
+  document.getElementById("preview-card-num").textContent = e.target.value || "•••• •••• •••• ••••";
+});
+document.getElementById("card-exp")?.addEventListener("input", e => {
+  document.getElementById("preview-card-exp").textContent = "EXP " + (e.target.value || "MM/AA");
+});
+
+document.getElementById("apply-promo")?.addEventListener("click", () => {
+  const code = (document.getElementById("promo-input").value || "").trim().toUpperCase();
+  const fb = document.getElementById("promo-feedback");
+  if (code === "JURA10" || code === "DELIPACK10" || code === "DOLE39") {
+    promoApplied = true;
+    fb.style.color = "var(--green)";
+    fb.textContent = "✅ Code appliqué : -10% sur vos biscuits !";
+    renderCheckoutSummary();
+  } else {
+    fb.style.color = "var(--red)";
+    fb.textContent = "❌ Code invalide. Essayez le code JURA10.";
+  }
+});
+
+document.getElementById("checkout-form")?.addEventListener("submit", e => {
+  e.preventDefault();
+  const overlay = document.getElementById("payment-overlay");
+  const dialog = document.getElementById("payment-dialog-content");
+  const { total } = computeCheckoutTotals();
+
+  dialog.innerHTML = `
+    <div class="spinner"></div>
+    <h3 style="font:600 22px 'Playfair Display',serif;margin:0 0 8px;">Autorisation bancaire en cours…</h3>
+    <p style="font-size:13px;color:var(--muted);margin:0;">Vérification 3D-Secure auprès de votre banque pour un montant de <strong>${money(total)}</strong>. Ne fermez pas cette fenêtre.</p>
+  `;
+  overlay.classList.add("active");
+
+  setTimeout(() => {
+    const refId = "ERR-DLP-" + Math.floor(100000 + Math.random() * 900000);
+    dialog.innerHTML = `
+      <div class="error-icon-circle">⚠️</div>
+      <span class="eyebrow">ÉCHEC DE LA TRANSACTION</span>
+      <h3 style="font:600 25px 'Playfair Display',serif;margin:6px 0 10px;color:var(--red);">Paiement refusé par la passerelle</h3>
+      <p style="font-size:13.5px;color:var(--ink);margin:0;">
+        Oups ! Une erreur technique est survenue lors de la validation finale de votre règlement de <strong>${money(total)}</strong>. <strong>Aucun montant n'a été débité</strong> sur votre compte.
+      </p>
+      <div class="error-code-box">
+        <code>Code erreur : GATEWAY_TIMEOUT_504 (${refId})</code>
+        <span>Motif : Le serveur d'autorisation interbancaire (Monetico / 3DS2) n'a pas répondu dans le délai imparti ou la carte a été rejetée par l'émetteur.</span>
+      </div>
+      <div class="error-actions">
+        <button type="button" class="button" onclick="document.getElementById('payment-overlay').classList.remove('active')">
+          ↻ Réessayer avec un autre moyen de paiement
+        </button>
+        <a href="produits.html" class="button button-outline">← Retourner à la boutique</a>
+      </div>
+      <p class="small-note" style="margin-top:14px;">Besoin d'aide ? Contactez l'atelier de Dole au 03 84 00 00 00 avec la référence ${refId}.</p>
+    `;
+  }, 2400);
+});
+
+renderCheckoutSummary();
+</script>
+</body>
+</html>
